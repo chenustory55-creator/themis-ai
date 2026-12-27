@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEMIS AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: #f1f5ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #26334a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 25px;
+  color: #70baff;
+  font-weight: bold;
+}
+
+header small {
+  color: #8292ad;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+.robot {
+  width: 145px;
+  height: 145px;
+  margin: 45px auto 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #245c91, #101d35 70%);
+  border: 2px solid #398bd2;
+  box-shadow: 0 0 45px #1765a566;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+h1 {
+  letter-spacing: 5px;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #8da4c2;
+}
+
+#chat {
+  margin-top: 35px;
+  text-align: left;
+  min-height: 150px;
+}
+
+.message {
+  background: #142238;
+  border: 1px solid #263c59;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #344966;
+  background: #111c2e;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 17px;
+  border: none;
+  border-radius: 12px;
+  background: #2586d8;
+  color: white;
+  font-size: 16px;
+}
+
+footer {
+  color: #71829c;
+  padding: 30px 10px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">T</div>
+  <div>
+    <strong>THEMIS AI</strong><br>
+    <small>Personal AI Assistant</small>
+  </div>
+</header>
+
+<main>
+
+  <div class="robot">🤖</div>
+
+  <h1>THEMIS</h1>
+
+  <p class="subtitle">
+    Your Personal Intelligence
+  </p>
+
+  <div id="chat">
+    <div class="message">
+      ආයුබෝවන්! මම Themis. 
+      මගේ පළමු අනුවාදයට සාදරයෙන් පිළිගනිමි.
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input
+      id="userInput"
+      placeholder="මට පණිවිඩයක් එවන්න..."
+    >
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+  <footer>
+    THEMIS AI · VERSION 0.1
+  </footer>
+
+</main>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const user = document.createElement("div");
+  user.className = "message";
+  user.textContent = "ඔයා: " + message;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent =
+    "Themis: මම තවම සංවර්ධනය වෙමින් පවතිනවා. මගේ AI මොළය ඊළඟ අදියරේදී සම්බන්ධ කරමු.";
+
+  chat.appendChild(reply);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
